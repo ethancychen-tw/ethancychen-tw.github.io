@@ -46,7 +46,6 @@
     &#34;Python&#34;,
     &#34;SQL&#34;,
     &#34;dbt&#34;,
-    &#34;Dataform&#34;,
     &#34;BigQuery&#34;,
     &#34;Snowflake&#34;,
     &#34;Airflow&#34;,
@@ -55,7 +54,7 @@
     &#34;Docker&#34;,
     &#34;Time series forecasting&#34;,
     &#34;Machine learning&#34;,
-    &#34;Statistics / SPC&#34;,
+    &#34;Statistics&#34;,
     &#34;NLP&#34;,
     &#34;Data mining&#34;
   ]
@@ -102,14 +101,15 @@
         <h3 class="entry-title">Senior Engineer<span class="org"><a href="https://i.mediatek.com/">MediaTek Inc</a></span></h3>
         <span class="dates">Aug 2022 – Sep 2023</span>
       </div>
-<p class="role-summary">Data engineering for mobile-device monitoring; introduced dbt-style analytics engineering.</p>      <ul>
-        <li>Led architecture and development of the GCP ELT pipeline for &#34;service M&#34;, a mobile-device resource monitor, giving departments one data format to pinpoint device issues.
- <span class="outcome">30x faster identification of resource anomalies.</span></li>
-        <li>Chose the stack with IT to fit infrastructure constraints (Dash, Redis, Drone CI, Airflow, Dataform) and built the models and dashboards behind M&#39;s analyses.
- <span class="outcome">90% reduction in analytics processing time for M data.</span></li>
+<p class="role-summary">Data architecture for the reporting layer of a mobile-device monitoring service.</p>      <ul>
+        <li>Led architecture and development of the service&#39;s BigQuery ELT pipeline, so teams could analyse many test runs together statistically.
+ <span class="outcome">Test-run analysis cut from about a month to under a day (30x).</span></li>
+        <li>Built the dbt-style SQL compiler the pipeline&#39;s models ran on — templating, dependency ordering, BigQuery partitioning — while open-source tools were not yet approved on the company&#39;s new GCP platform.
+</li>
         <li>Ran a cross-departmental technical workshop for 40 people introducing dbt and Dataform, and best practices for large-database management and filter queries.
 </li>
       </ul>
+      <a class="detail-link" href="detail/mediatek/">Full detail →</a>
     </article>
     <article class="entry">
       <div class="entry-head">
@@ -121,7 +121,7 @@
  <span class="outcome">Product, customer and order reports stopped disagreeing after rollout.</span></li>
         <li>Pioneered &#34;Product Journey&#34; in Segments, Tresl&#39;s main product, showing brands what customers bought on their 1st, 2nd and 3rd orders.
  <span class="outcome">40% increase in new subscription business.</span></li>
-        <li>Simplified the batch ELT pipeline with dbt — cutting code redundancy in its precomputed aggregates, including a rebuild of customer lifetime value (CLV) modelling for accurate forecasting across thousands of brands.
+        <li>Simplified the batch ELT pipeline with dbt — cutting code redundancy in its precomputed aggregates — and rebuilt customer lifetime value (CLV) modelling across thousands of brands.
  <span class="outcome">40% faster and more maintainable pipeline.</span></li>
         <li>Helped migrate core data infrastructure AWS → Snowflake → GCP, tuning database settings, partitioning and clustering.
  <span class="outcome">80%+ reduction in operating cost.</span></li>
@@ -129,8 +129,8 @@
 </li>
         <li>Worked directly with non-technical teams at large e-commerce brands (True Botanicals, Meshki, Labatt) across beauty, fashion and F&amp;B — presenting analytics insights and building dashboards.
 </li>
-        <li>Took part in recruiting and growing the data and engineering team.
- <span class="outcome">5x team growth.</span></li>
+        <li>Joined as the company&#39;s first full-time employee and interviewed data science candidates — SQL coding, ML concepts, take-home walkthroughs — as the data and engineering team grew to 10.
+</li>
       </ul>
       <a class="detail-link" href="detail/tresl/">Full detail →</a>
     </article>
@@ -165,8 +165,8 @@
   <section aria-labelledby="skills">
     <h2 id="skills">Skills</h2>
     <dl class="skills">
-      <div class="skill-row"><dt>Languages &amp; data</dt><dd>Python, SQL, dbt, Dataform, BigQuery, Snowflake, Airflow, GCP, AWS, Docker</dd></div>
-      <div class="skill-row"><dt>Data science</dt><dd>Time series forecasting, Machine learning, Statistics / SPC, NLP, Data mining</dd></div>
+      <div class="skill-row"><dt>Languages &amp; data</dt><dd>Python, SQL, dbt, BigQuery, Snowflake, Airflow, GCP, AWS, Docker</dd></div>
+      <div class="skill-row"><dt>Data science</dt><dd>Time series forecasting, Machine learning, Statistics, NLP, Data mining</dd></div>
       <div class="skill-row"><dt>Practice</dt><dd>Scrum, Shape Up, Design thinking</dd></div>
     </dl>
   </section>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior Engineer, MediaTek Inc — Chung Yen (Ethan) Chen</title>
+<link rel="stylesheet" href="../../theme.css">
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p class="crumb"><a href="../../">← Chung Yen (Ethan) Chen</a></p>
+    <h1>Senior Engineer</h1>
+    <p class="headline">MediaTek Inc · Aug 2022 – Sep 2023</p>
+    <p class="summary">Expanded detail behind the one-page CV: the problem each
+      piece of work addressed, what was chosen, and what it changed. Same facts,
+      more resolution.</p>
+  </header>
+
+  <section class="deep">
+    <h2>Led architecture and development of the service&#39;s BigQuery ELT pipeline, so teams could analyse many test runs together statistically.</h2>
+<p class="outcome-line">Test-run analysis cut from about a month to under a day (30x)</p><p class="tech">GCP · Cloud Storage · BigQuery · Airflow · Plotly Dash · Redis</p>    <dl class="detail">
+      <dt>The problem</dt><dd>A new monitoring service logged mobile phones&#39; performance metrics in one standard format, and was built light enough to run always on. What it still needed was a reporting layer that could analyse many of those logs together, statistically, rather than one run at a time — and that could keep up as the service itself grew. The departments using it each worked on a different component of the phone, and each defined the same metrics differently.</dd>
+      <dt>Approach</dt><dd>ELT on GCP: log files land in Cloud Storage, each arrival triggers a load into BigQuery, and scheduled Airflow jobs transform the raw logs there into models ready for analysis.
+
+I built the transformation layer around well-defined data models, compiled with a small dbt-style tool I wrote so it could evolve as fast as the service did (see the next item). Every metric&#39;s derivation was visible in the models, so departments could see exactly how a number was produced, and over time their differing definitions converged on the models&#39; own: no single department could build anything like the monitoring service and its reporting layer, covering as many aspects, on its own.
+
+The dashboards (Plotly Dash, with Redis caching) showed one run&#39;s performance over time — big- and small-core CPU usage, temperature, memory — and compared many runs on one topic, such as anomalies during gameplay. For the comparisons I implemented statistical process control limits to flag runs outside the expected range, with the team&#39;s data scientist, who brought the method from manufacturing.</dd>
+      <dt>Outcome</dt><dd>Before, producing a test log and analysing it in its non-standard format took roughly a month. With the monitoring service and its reporting layer together it took under a day — about 30x faster — and analysis could now span many logs at once. Within that, decoding the logs and running the analytics took 90% less time; the rest of the 30x came from the service&#39;s standard log format.</dd>
+      <dt>Scale</dt><dd>Hundreds of logs a day, each a five-to-ten-minute recording of a phone&#39;s performance metrics.</dd>
+      <dt>Collaboration</dt><dd>A five-person team: a data engineer on the GCP setup, a data scientist who knew the raw logs, a front-end engineer on the dashboards, and a project manager who worked with leadership on priorities. I was the data architect, and worked closely with the data scientist on the analysis code.
+
+The team sat in different offices with few, short windows to meet, and requests often reached whoever was closest rather than the layer that should own them — front end, back end or data. I raised the need for a coordinating cadence and took it on: I proposed the team&#39;s two-week cycles, set up its Jira workspace and hosted the planning meetings, where everyone shared the requests they had received. That is where we decided ownership — heavy calculations, for instance, went into the transformation layer rather than the dashboards, which would have been quick to build but fragile.</dd>
+    </dl>
+  </section>
+  <section class="deep">
+    <h2>Built the dbt-style SQL compiler the pipeline&#39;s models ran on — templating, dependency ordering, BigQuery partitioning — while open-source tools were not yet approved on the company&#39;s new GCP platform.</h2>
+<p class="tech">Python · Jinja · BigQuery · Airflow · Drone CI</p>    <dl class="detail">
+      <dt>Constraints</dt><dd>GCP was new to the company. A central IT team was adopting it, with a company data lake on the GCP stack as one of its strategic goals, and open-source tools such as dbt had not yet been approved for use.</dd>
+      <dt>Approach</dt><dd>A simple SQL compiler: Jinja templating to keep the SQL DRY, dependency order worked out by parsing each model&#39;s SQL for the relations it reads, environment handling, and per-model settings for BigQuery storage such as partitioning and clustering columns. Drone CI released the compiled transformation layer together with its Airflow DAGs.</dd>
+      <dt>In hindsight</dt><dd>It had no data quality tests, no permission control and no incremental updates — three things the analytics-engineering framework I later built at Google provides.</dd>
+    </dl>
+  </section>
+
+  <section class="deep also">
+    <h2>Also at MediaTek Inc</h2>
+    <ul>
+      <li>Ran a cross-departmental technical workshop for 40 people introducing dbt and Dataform, and best practices for large-database management and filter queries.</li>
+    </ul>
+  </section>
+
+  <footer class="colophon">
+    <p><a href="../../">← Back to the CV</a> ·
+       The same record in structured form: <a href="../../cv.json">cv.json</a></p>
+  </footer>
+</main>
+</body>
+</html>

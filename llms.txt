@@ -20,6 +20,7 @@ list of archived older skills.
 ## Detail pages
 
 - [Software Engineer, Google LLC](https://ethancychen-tw.github.io/detail/google/): May 2024 – Present
+- [Senior Engineer, MediaTek Inc](https://ethancychen-tw.github.io/detail/mediatek/): Aug 2022 – Sep 2023
 - [Senior Data Scientist, Tresl Inc](https://ethancychen-tw.github.io/detail/tresl/): Aug 2020 – Aug 2022
 
 ## How to read the corpus
