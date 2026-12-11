@@ -30,6 +30,25 @@ It runs at request time: brand users pick filters in the product&#39;s UI, so me
     </dl>
   </section>
   <section class="deep">
+    <h2>Pioneered &#34;Product Journey&#34; in Segments, Tresl&#39;s main product — sequential rule mining that shows brands which first purchases tend to lead to which later ones.</h2>
+<p class="outcome-line">40% more new subscriptions in the first quarter after launch</p><p class="tech">Python · sequential rule mining (CMRules)</p>    <dl class="detail">
+      <dt>The problem</dt><dd>The initial request was a summary of what customers bought on their first, second and third orders in a given period. But a summary only shows what is popular at each step. A product many people buy first is not necessarily a good entry product; the question a brand needs answered is whether customers who buy product X tend to buy product Y next — which counts of what sold at each step cannot show. I reshaped the request around that question and pitched it.</dd>
+      <dt>Approach</dt><dd>Following CMRules, a sequential rule mining algorithm, I mined association rules first and then kept only those that respect purchase order. The modelling choice that made it work: each customer is one transaction, and every product is tagged by the purchase it appeared in, so A in a first purchase is a different item from A in a second. A history of {A, B, C} then {A, C, D} then yields rules such as &#34;customers who bought A first tend to buy A, or C, next&#34; — a repeat purchase of A becomes a rule that ordinary association mining cannot express.
+
+Changing what counts as a transaction gives two simpler analyses from the same module: drop the purchase tags and it finds non-sequential rules across a customer&#39;s history; treat each order as a transaction and it is classic basket analysis. Those two were offered only on the enterprise plan, where some of the custom reports built for those customers used them.</dd>
+      <dt>Outcome</dt><dd>New subscriptions to Segments rose 40% in the first quarter after launch, compared with the quarter before. Most of those new customers (over 70%) were interviewed, and about half of them named Product Journey as something they couldn&#39;t find elsewhere and one of their main reasons for subscribing.</dd>
+    </dl>
+  </section>
+  <section class="deep">
+    <h2>Led the discussion on which indexes and BigQuery partition keys to use, based on the product&#39;s query patterns, across two warehouse migrations (Postgres on AWS RDS → Snowflake → BigQuery).</h2>
+<p class="outcome-line">A reported 80%+ cost cut, mostly in the data warehouse</p><p class="tech">AWS RDS · Postgres · Snowflake · GCP · BigQuery</p>    <dl class="detail">
+      <dt>The problem</dt><dd>Both moves, six months apart, were driven by cloud credits, and the product&#39;s application moved from AWS Lambda to Google Cloud Functions alongside the second. The first move was also when the early prototype&#39;s hard-coded settings moved into configuration and its front end and back end were split apart.</dd>
+      <dt>Approach</dt><dd>The warehouse was multi-tenant: one orders table held every store&#39;s orders, and nearly every request the product made was scoped to a single store — &#34;for my store, what is …&#34;. So the store ID was the natural key to organise the warehouse around: indexes on it in Postgres, then integer-range partitioning on it in BigQuery. Each query then read a small slice of a table instead of scanning every store&#39;s.</dd>
+      <dt>Outcome</dt><dd>The saving came from that tuning rather than from the moves themselves. The idea came from the team&#39;s tech lead. I led the discussion on what to set, because I knew which queries the product ran against which tables; the data engineer and the tech lead put the settings in place. (Figure as reported by the team at the time.)</dd>
+      <dt>In hindsight</dt><dd>Two migrations, both driven by cloud credits, taught me to weigh a move&#39;s savings against the engineering time it consumes. The first paid for itself by moving the prototype&#39;s hard-coded settings into configuration; the second is one I would weigh more carefully today.</dd>
+    </dl>
+  </section>
+  <section class="deep">
     <h2>Joined as the company&#39;s first full-time employee and interviewed data science candidates — SQL coding, ML concepts, take-home walkthroughs — as the data and engineering team grew to 10.</h2>
     <dl class="detail">
       <dt>Approach</dt><dd>Hiring ran as a structured process: three or four interview rounds, a culture-fit conversation with the CEO, and a hiring committee — which I sat on — that weighed the red flags and strengths each interviewer had found independently. My questions tested fundamentals over familiarity with named techniques: framing the question before choosing a model, and reasoning about probability from first principles.</dd>
@@ -39,9 +58,7 @@ It runs at request time: brand users pick filters in the product&#39;s UI, so me
   <section class="deep also">
     <h2>Also at Tresl Inc</h2>
     <ul>
-      <li>Pioneered &#34;Product Journey&#34; in Segments, Tresl&#39;s main product, showing brands what customers bought on their 1st, 2nd and 3rd orders. <span class="outcome">40% increase in new subscription business.</span></li>
-      <li>Simplified the batch ELT pipeline with dbt — cutting code redundancy in its precomputed aggregates — and rebuilt customer lifetime value (CLV) modelling across thousands of brands. <span class="outcome">40% faster and more maintainable pipeline.</span></li>
-      <li>Helped migrate core data infrastructure AWS → Snowflake → GCP, tuning database settings, partitioning and clustering. <span class="outcome">80%+ reduction in operating cost.</span></li>
+      <li>Simplified the batch ELT pipeline with dbt — cutting code redundancy in its precomputed aggregates — and rebuilt customer lifetime value (CLV) modelling across 1,000+ stores. <span class="outcome">40% faster and more maintainable pipeline.</span></li>
       <li>Led bets across 6–7 six-week Shape Up cycles, writing the pitches — all chosen and shipped, including Product Journey, the metric framework and a cohort module — with 2–3-person squads.</li>
       <li>Worked directly with non-technical teams at large e-commerce brands (True Botanicals, Meshki, Labatt) across beauty, fashion and F&amp;B — presenting analytics insights and building dashboards.</li>
     </ul>

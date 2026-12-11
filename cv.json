@@ -266,8 +266,8 @@
         },
         {
           "id": "tresl-product-journey",
-          "summary": "Pioneered \"Product Journey\" in Segments, Tresl's main product, showing brands what customers bought on their 1st, 2nd and 3rd orders.\n",
-          "outcome": "40% increase in new subscription business",
+          "summary": "Pioneered \"Product Journey\" in Segments, Tresl's main product — sequential rule mining that shows brands which first purchases tend to lead to which later ones.\n",
+          "outcome": "40% more new subscriptions in the first quarter after launch",
           "tags": [
             "ds",
             "ml",
@@ -275,13 +275,43 @@
             "flagship"
           ],
           "tech": [
-            "Python"
+            "Python",
+            "sequential rule mining (CMRules)"
           ],
-          "weight": 90
+          "weight": 90,
+          "detail": {
+            "problem": "The initial request was a summary of what customers bought on their first, second and third orders in a given period. But a summary only shows what is popular at each step. A product many people buy first is not necessarily a good entry product; the question a brand needs answered is whether customers who buy product X tend to buy product Y next — which counts of what sold at each step cannot show. I reshaped the request around that question and pitched it.\n",
+            "approach": "Following CMRules, a sequential rule mining algorithm, I mined association rules first and then kept only those that respect purchase order. The modelling choice that made it work: each customer is one transaction, and every product is tagged by the purchase it appeared in, so A in a first purchase is a different item from A in a second. A history of {A, B, C} then {A, C, D} then yields rules such as \"customers who bought A first tend to buy A, or C, next\" — a repeat purchase of A becomes a rule that ordinary association mining cannot express.\n\nChanging what counts as a transaction gives two simpler analyses from the same module: drop the purchase tags and it finds non-sequential rules across a customer's history; treat each order as a transaction and it is classic basket analysis. Those two were offered only on the enterprise plan, where some of the custom reports built for those customers used them.\n",
+            "outcome_detail": "New subscriptions to Segments rose 40% in the first quarter after launch, compared with the quarter before. Most of those new customers (over 70%) were interviewed, and about half of them named Product Journey as something they couldn't find elsewhere and one of their main reasons for subscribing.\n"
+          }
+        },
+        {
+          "id": "tresl-warehouse-migration",
+          "summary": "Led the discussion on which indexes and BigQuery partition keys to use, based on the product's query patterns, across two warehouse migrations (Postgres on AWS RDS → Snowflake → BigQuery).\n",
+          "outcome": "a reported 80%+ cost cut, mostly in the data warehouse",
+          "tags": [
+            "infra",
+            "data-eng",
+            "flagship"
+          ],
+          "tech": [
+            "AWS RDS",
+            "Postgres",
+            "Snowflake",
+            "GCP",
+            "BigQuery"
+          ],
+          "weight": 80,
+          "detail": {
+            "problem": "Both moves, six months apart, were driven by cloud credits, and the product's application moved from AWS Lambda to Google Cloud Functions alongside the second. The first move was also when the early prototype's hard-coded settings moved into configuration and its front end and back end were split apart.\n",
+            "approach": "The warehouse was multi-tenant: one orders table held every store's orders, and nearly every request the product made was scoped to a single store — \"for my store, what is …\". So the store ID was the natural key to organise the warehouse around: indexes on it in Postgres, then integer-range partitioning on it in BigQuery. Each query then read a small slice of a table instead of scanning every store's.\n",
+            "outcome_detail": "The saving came from that tuning rather than from the moves themselves. The idea came from the team's tech lead. I led the discussion on what to set, because I knew which queries the product ran against which tables; the data engineer and the tech lead put the settings in place. (Figure as reported by the team at the time.)\n",
+            "reflection": "Two migrations, both driven by cloud credits, taught me to weigh a move's savings against the engineering time it consumes. The first paid for itself by moving the prototype's hard-coded settings into configuration; the second is one I would weigh more carefully today.\n"
+          }
         },
         {
           "id": "tresl-dbt-elt",
-          "summary": "Simplified the batch ELT pipeline with dbt — cutting code redundancy in its precomputed aggregates — and rebuilt customer lifetime value (CLV) modelling across thousands of brands.\n",
+          "summary": "Simplified the batch ELT pipeline with dbt — cutting code redundancy in its precomputed aggregates — and rebuilt customer lifetime value (CLV) modelling across 1,000+ stores.\n",
           "outcome": "40% faster and more maintainable pipeline",
           "tags": [
             "data-eng",
@@ -292,23 +322,6 @@
             "dbt"
           ],
           "weight": 75
-        },
-        {
-          "id": "tresl-warehouse-migration",
-          "summary": "Helped migrate core data infrastructure AWS → Snowflake → GCP, tuning database settings, partitioning and clustering.\n",
-          "outcome": "80%+ reduction in operating cost",
-          "tags": [
-            "infra",
-            "data-eng",
-            "flagship"
-          ],
-          "tech": [
-            "AWS",
-            "Snowflake",
-            "GCP",
-            "BigQuery"
-          ],
-          "weight": 80
         },
         {
           "id": "tresl-shape-up",
